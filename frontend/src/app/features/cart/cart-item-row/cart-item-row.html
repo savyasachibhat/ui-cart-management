@@ -1,0 +1,16 @@
+<div class="row">
+  <div class="info">
+    <strong>{{ lineItem().product.name }}</strong>
+    <span class="unit-price">{{ formatRupees(lineItem().product.priceInPaise) }} each</span>
+  </div>
+
+  <div class="stepper">
+    <button type="button" (click)="quantityChange.emit(lineItem().quantity - 1)" aria-label="Decrease quantity">−</button>
+    <span>{{ lineItem().quantity }}</span>
+    <button type="button" (click)="quantityChange.emit(lineItem().quantity + 1)" aria-label="Increase quantity">+</button>
+  </div>
+
+  <span class="line-total">{{ formatRupees(lineItem().lineTotalInPaise) }}</span>
+
+  <ui-button variant="ghost" size="sm" (click)="remove.emit()">Remove</ui-button>
+</div>

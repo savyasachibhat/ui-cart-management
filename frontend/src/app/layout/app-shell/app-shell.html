@@ -1,0 +1,22 @@
+<header class="header">
+  <h1>Indian Bazaar</h1>
+  <ui-button variant="secondary" (click)="openCart()">
+    Cart
+    @if (cart.itemCount() > 0) {
+      <ui-badge tone="info">{{ cart.itemCount() }}</ui-badge>
+    }
+  </ui-button>
+</header>
+
+<main class="content">
+  <app-catalog-filters />
+  <app-product-list />
+</main>
+
+<ui-modal [open]="isCartOpen()" (closed)="closeCart()">
+  <span ui-modal-title>Shopping cart</span>
+  <app-cart-panel />
+  <div ui-modal-actions>
+    <ui-button variant="secondary" (click)="closeCart()">Continue shopping</ui-button>
+  </div>
+</ui-modal>

@@ -1,0 +1,21 @@
+<ui-card class="product-card">
+  <div ui-card-header class="header">
+    <span>{{ product().name }}</span>
+    <ui-badge tone="neutral">{{ categoryLabels[product().category] }}</ui-badge>
+  </div>
+  <p class="description">{{ product().description }}</p>
+  <p class="price">{{ formatRupees(product().priceInPaise) }}</p>
+  @if (!product().inStock) {
+    <ui-badge tone="danger">Out of stock</ui-badge>
+  }
+  <div ui-card-footer>
+    <ui-button
+      variant="primary"
+      size="sm"
+      [disabled]="!product().inStock"
+      (click)="addToCart.emit()"
+    >
+      Add to cart
+    </ui-button>
+  </div>
+</ui-card>

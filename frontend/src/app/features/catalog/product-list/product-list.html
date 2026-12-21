@@ -1,0 +1,7 @@
+<div class="grid">
+  @for (product of catalog.filteredProducts(); track product.id) {
+    <app-product-card [product]="product" (addToCart)="addToCart(product.id)" />
+  } @empty {
+    <p class="empty">No products match your search.</p>
+  }
+</div>

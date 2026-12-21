@@ -1,0 +1,22 @@
+.product-card {
+  display: block;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.description {
+  color: #475569;
+  font-size: 0.875rem;
+  min-height: 2.5em;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.05rem;
+}

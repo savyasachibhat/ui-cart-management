@@ -1,0 +1,45 @@
+<div class="panel">
+  <h2>Your cart</h2>
+
+  @if (cart.isEmpty()) {
+    <p class="empty">Your cart is empty.</p>
+  } @else {
+    <div class="rows">
+      @for (lineItem of cart.lineItems(); track lineItem.product.id) {
+        <app-cart-item-row
+          [lineItem]="lineItem"
+          (quantityChange)="cart.updateQuantity(lineItem.product.id, $event)"
+          (remove)="cart.removeItem(lineItem.product.id)"
+        />
+      }
+    </div>
+
+    <div class="promo">
+      <input
+        type="text"
+        placeholder="Promo code (try DIWALI10)"
+        [value]="promoInput()"
+        (input)="onPromoInput($event)"
+      />
+      <ui-button variant="secondary" size="sm" (click)="applyPromo()">Apply</ui-button>
+    </div>
+    @if (cart.promoCode()) {
+      <p class="promo-applied">"{{ cart.promoCode() }}" applied - {{ cart.discountPercent() }}% off.</p>
+    } @else if (promoInput() && !cart.promoCode()) {
+      <p class="promo-invalid">That code isn't valid.</p>
+    }
+
+    <dl class="totals">
+      <dt>Subtotal</dt>
+      <dd>{{ formatRupees(cart.subtotalInPaise()) }}</dd>
+      @if (cart.discountInPaise() > 0) {
+        <dt>Discount</dt>
+        <dd>−{{ formatRupees(cart.discountInPaise()) }}</dd>
+      }
+      <dt class="grand-total">Total</dt>
+      <dd class="grand-total">{{ formatRupees(cart.totalInPaise()) }}</dd>
+    </dl>
+
+    <ui-button variant="ghost" size="sm" (click)="cart.clearCart()">Clear cart</ui-button>
+  }
+</div>

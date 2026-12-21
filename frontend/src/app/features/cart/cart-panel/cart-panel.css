@@ -1,0 +1,60 @@
+.panel {
+  min-width: 360px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.empty {
+  color: #64748b;
+}
+
+.rows {
+  margin-bottom: 1rem;
+}
+
+.promo {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.promo input {
+  flex: 1;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.promo-applied {
+  color: #16a34a;
+  font-size: 0.875rem;
+}
+
+.promo-invalid {
+  color: #dc2626;
+  font-size: 0.875rem;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 1rem;
+  margin: 1rem 0;
+}
+
+.totals dt {
+  color: #475569;
+}
+
+.totals dd {
+  margin: 0;
+  text-align: right;
+}
+
+.grand-total {
+  font-weight: 700;
+  font-size: 1.1rem;
+}

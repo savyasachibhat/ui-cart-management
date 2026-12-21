@@ -1,0 +1,25 @@
+{
+  "peerDependencies": {
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0"
+  },
+  "sideEffects": false,
+  "name": "ui-kit",
+  "type": "module",
+  "main": "./fesm2022/ui-kit.mjs",
+  "module": "./fesm2022/ui-kit.mjs",
+  "typings": "./types/ui-kit.d.ts",
+  "types": "./types/ui-kit.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/ui-kit.d.ts",
+      "default": "./fesm2022/ui-kit.mjs"
+    },
+    "./package.json": {
+      "default": "./package.json"
+    }
+  },
+  "version": "0.0.1"
+}
